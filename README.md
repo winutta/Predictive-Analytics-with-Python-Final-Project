@@ -194,7 +194,7 @@ The simplified averaged model keeps just `Year + Drivers + AgeHigh + AgeLow`. Pr
 
 - Age is the strongest predictor of claim severity, especially below 27. GLMs and trees agree on this.
 - The Gaussian log-link GLM is the preferred model: lowest RMSE, positive predictions, and interpretable coefficients.
-- Models like these are useful for understanding **how predictors shift expected cost**, but not for forecasting any single claim.
+- This model is useful for understanding **how predictors shift expected cost**, but not for forecasting any single claim.
 - Aggregation can be used here to achieve a stronger model fit and prediction score. However, this changes the target variable meaning to the group average rather than individual claims.
 
 **Impactful GLM Results:**

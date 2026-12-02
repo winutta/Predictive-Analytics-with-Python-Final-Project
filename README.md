@@ -205,7 +205,7 @@ The simplified averaged model keeps just `Year + Drivers + AgeHigh + AgeLow`. Pr
 
 **Limitations and ideas for future work**
 
-- Only main effects were used. No interaction terms, polynomial terms, or other transformed predictors were used. Omitted variables likely bias the coefficient estimates, and they **cannot necessarily be interpreted as causal**.  
+- Only main effects were used. No interaction terms, polynomial terms, or other transformed predictors were used. Omitted variables likely bias the coefficient estimates. These relationships **cannot necessarily be interpreted as causal**. For that we would need all else but the predictor and target variables to be held equal across predictor classes. Here and in observational data generally, predictor classes are assigned in some unknown way and could be due to other variables. This can create a perceived relationship without the predictors having caused it.  
 - Only a depth-10 tree was fit. A pruned tree, grid search, or a gradient-boosted model might do better, and the holdout set is still available for a final check.
 - The Inverse Gaussian LRTs were numerically unreliable.
 - `MaritalStatus` and `Credit` are coded as ordered integers, which imposes an ordering the categories may not have. One-hot encoding would be cleaner.

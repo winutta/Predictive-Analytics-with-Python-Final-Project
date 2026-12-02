@@ -194,7 +194,7 @@ The simplified averaged model keeps just `Year + Drivers + AgeHigh + AgeLow`. Pr
 
 - Age is the strongest predictor of claim severity, especially below 27. GLMs and trees agree on this.
 - The Gaussian log-link GLM is the preferred model: lowest RMSE, positive predictions, and interpretable coefficients.
-- This model is useful for understanding **how predictors shift expected cost**, but not for forecasting any single claim.
+- This model is useful for understanding **how predictors correspond to shifts in expected cost in the population**, but not for forecasting any single claim.
 - Aggregation can be used here to achieve a stronger model fit and prediction score. However, this changes the target variable meaning to the group average rather than individual claims.
 
 **Impactful GLM Results:**
@@ -205,7 +205,7 @@ The simplified averaged model keeps just `Year + Drivers + AgeHigh + AgeLow`. Pr
 
 **Limitations and ideas for future work**
 
-- Only main effects were used. No interaction terms, polynomial terms, or other transformed predictors were used.
+- Only main effects were used. No interaction terms, polynomial terms, or other transformed predictors were used. Omitted variables likely bias the coefficient estimates, and they **cannot necessarily be interpreted as causal**. 
 - Only a depth-10 tree was fit. A pruned tree, grid search, or a gradient-boosted model might do better, and the holdout set is still available for a final check.
 - The Inverse Gaussian LRTs were numerically unreliable.
 - `MaritalStatus` and `Credit` are coded as ordered integers, which imposes an ordering the categories may not have. One-hot encoding would be cleaner.

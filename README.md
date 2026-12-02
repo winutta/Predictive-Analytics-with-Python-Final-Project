@@ -205,7 +205,7 @@ The simplified averaged model keeps just `Year + Drivers + AgeHigh + AgeLow`. Pr
 
 **Limitations and ideas for future work**
 
-- Only main effects were used. No interaction terms, polynomial terms, or other transformed predictors were used. Omitted variables likely bias the coefficient estimates, and they **cannot necessarily be interpreted as causal**, since all else but the predictors are not held equal across datapoints.  
+- Only main effects were used. No interaction terms, polynomial terms, or other transformed predictors were used. Omitted variables likely bias the coefficient estimates, and they **cannot necessarily be interpreted as causal**.  
 - Only a depth-10 tree was fit. A pruned tree, grid search, or a gradient-boosted model might do better, and the holdout set is still available for a final check.
 - The Inverse Gaussian LRTs were numerically unreliable.
 - `MaritalStatus` and `Credit` are coded as ordered integers, which imposes an ordering the categories may not have. One-hot encoding would be cleaner.
